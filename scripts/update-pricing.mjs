@@ -1,6 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { parseOpenAIStandardRates } from "./openai-pricing.mjs";
 import { parseMuseWonderRates } from "./meta-pricing.mjs";
+import { parseAmazonErgoRates } from "./amazon-pricing.mjs";
 import { parseGeminiCarbonRates, parseGeminiHydrogenRates, parseGeminiNeonRates } from "./gemini-pricing.mjs";
 
 const dataPath = new URL("../data/pricing.json", import.meta.url);
@@ -431,6 +432,11 @@ const checks = [
       if (!input || !output || !cacheRead) throw new Error("Gemini 3.1 Flash-Lite prices not found");
       return { input, output, cacheWrite: input, cacheRead };
     },
+  },
+  {
+    id: "amazon-ergo-1.0",
+    url: "https://aws.amazon.com/products/ergo/pricing/",
+    parse: parseAmazonErgoRates,
   },
   {
     id: "minimax-m3",

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { parseMuseWonderRates } from "../scripts/meta-pricing.mjs";
+import { parseAmazonErgoRates } from "../scripts/amazon-pricing.mjs";
 import { parseOpenAIStandardRates } from "../scripts/openai-pricing.mjs";
 import { readFile } from "node:fs/promises";
 import { parseGeminiCarbonRates, parseGeminiHydrogenRates, parseGeminiNeonRates } from "../scripts/gemini-pricing.mjs";
@@ -58,6 +59,8 @@ test("renders the LLM cost comparison", async () => {
   assert.match(html, /Gemini 4 Neon/);
   assert.match(html, /gemini-4-neon/);
   assert.match(html, /Gemini 4 Hydrogen/);
+  assert.match(html, /Amazon Ergo 1\.0/);
+  assert.match(html, /Amazon Ergo 1\.0はAmazon BedrockのStandard・Global cross-Region inferenceの単価です/);
   assert.match(html, /gemini-4-hydrogen/);
   assert.doesNotMatch(html, /限定提供・導入予定料金/);
   assert.doesNotMatch(html, /Gemini 4 Carbonは有料APIで提供中|Gemini 4 Carbon[^<]*導入料金/);
@@ -151,4 +154,24 @@ test("Neon uses the paid Standard tier, not Batch or adjacent models", () => {
   const source = "Gemini 4 Argon Standard $2 Gemini 4 Neon Standard Input price Not available $3.00 Output price (including thinking tokens) Not available $15.00 Context caching price Not available $0.15 Implicit caching only Grounding with Google Search $14 Batch Input price $1.50 Output price $7.50 Gemini 4 Hydrogen Standard Input price $1.50";
   assert.deepEqual(parseGeminiNeonRates(source), { input: 3, output: 15, cacheWrite: 3, cacheRead: 0.15 });
   assert.throws(() => parseGeminiNeonRates(source.replace("$3.00", "$3.00 $4.00")), /ambiguous/);
+});
+
+test("Amazon Ergo uses Standard Global cross-Region rates, not the US surcharge", () => {
+  const source = "Pricing Service tier Inference type Input Output Cache read Cache write 30 minutes Standard Global Cross-region Inference $1.00 $3.00 $0.03 $1.25 US Cross-region Inference $1.10 $3.30 $0.033 $1.375 Flex Global Cross-region Inference $9.00 $9.00 $0.09 $9.00";
+  assert.deepEqual(parseAmazonErgoRates(source), { input: 1, output: 3, cacheWrite: 1.25, cacheRead: 0.03 });
+  const usFirst = source.replace("Global Cross-region Inference $1.00 $3.00 $0.03 $1.25 US Cross-region Inference $1.10 $3.30 $0.033 $1.375", "US Cross-region Inference $1.10 $3.30 $0.033 $1.375 Global Cross-region Inference $1.00 $3.00 $0.03 $1.25");
+  assert.deepEqual(parseAmazonErgoRates(usFirst), { input: 1, output: 3, cacheWrite: 1.25, cacheRead: 0.03 });
+  assert.throws(() => parseAmazonErgoRates(source.replace("Standard Global Cross-region Inference $1.00", "Standard Global Cross-region Inference unavailable")), /Global Standard prices not found/);
+  assert.throws(() => parseAmazonErgoRates(source.replace("Cache read Cache write", "Cache write Cache read")), /pricing table not found/);
+  assert.throws(() => parseAmazonErgoRates(source.replace("$0.03 $1.25", "$1.25 $0.03")), /prices are invalid/);
+});
+
+test("Amazon Ergo entry and updater use the official AWS pricing page", async () => {
+  const data = JSON.parse(await readFile(new URL("../data/pricing.json", import.meta.url), "utf8"));
+  const updater = await readFile(new URL("../scripts/update-pricing.mjs", import.meta.url), "utf8");
+  const model = data.models.find((entry) => entry.id === "amazon-ergo-1.0");
+  assert.equal(model.provider, "Amazon");
+  assert.equal(model.source, "https://aws.amazon.com/products/ergo/pricing/");
+  assert.ok(updater.includes('id: "amazon-ergo-1.0"'));
+  assert.ok(updater.includes(`url: "${model.source}"`));
 });

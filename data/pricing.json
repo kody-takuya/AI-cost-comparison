@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-05",
   "notice": "Muse Emberは1回の入力（キャッシュを含む）が20万トークン以下と超過の場合を別行で表示しています。超過時はリクエスト全体に長文単価が適用されます。キャッシュ書込欄は通常入力単価です。Fable 5.2のキャッシュ書込は5分保持の単価です。Gemini 4 Argonは2026-11-30まで導入料金（100万トークンあたり入力$2・出力$10・キャッシュ読込$0.10）、12月1日以降は各単価が2倍です。明示的キャッシュは非対応のため、キャッシュ書込欄は通常入力単価で計算します。GPT-6.1 TerraはStandard・入力272K以下・キャッシュ30分保持の単価です。1回の入力が272Kを超えると、そのリクエスト全体の入力・キャッシュ単価は2倍、出力単価は1.5倍です。DeepSeekは平日10:00–13:00、15:00–19:00 JSTがピーク、それ以外はオフピークです。V4 Proは2026-09-14 13:00 JST以降、V4.1 Pro登場までV4.1 Flashへルーティングされ同単価になります。Claude Haiku 5.5の表示単価は1回のプロンプトが10万トークン以下の場合です。10万超では各単価が5倍になります。Muse Wonder 1.0はStandard modeのAPI料金です。長文割増はなく、キャッシュ書込欄は通常入力単価を使用します。Gemini 4 HydrogenはStandardの有料API料金です。出力単価には思考トークンを含みます。暗黙的キャッシュのみ対応し、キャッシュ書込欄は通常入力単価を使用します。GPT-6.2 AstraとGPT-6.2 SolはStandard・1回の入力272K以下の単価です。キャッシュ書込は30分保持（Astra $10・Sol $2.50/100万トークン）を使用し、12時間保持はAstra $20・Sol $5です。1回の入力が272Kを超えると、そのリクエスト全体の入力・キャッシュ単価は2倍、出力単価は1.5倍ですが、この比較の計算には含めません。 Gemini 4 Neonは高速な推論モデルです。Standard有料APIの出力料金には思考トークンを含みます。暗黙的キャッシュのみ対応し、キャッシュ書込欄は通常入力単価を使用します。 Amazon Ergo 1.0はAmazon BedrockのStandard・Global cross-Region inferenceの単価です。キャッシュ書込は30分保持の単価です。US cross-Region inferenceは各単価が1.1倍（入力$1.10・出力$3.30/100万トークン）で、In-Region inferenceには対応していません。",
   "models": [
     {
@@ -631,10 +631,10 @@
       "provider": "Alibaba",
       "name": "Qwen3.8 Max",
       "pricing": {
-        "input": 1.80216,
-        "output": 5.40648,
-        "cacheWrite": 2.2527,
-        "cacheRead": 0.15018
+        "input": 1.79892,
+        "output": 5.39676,
+        "cacheWrite": 2.24865,
+        "cacheRead": 0.14991
       },
       "source": "https://help.aliyun.com/en/model-studio/qwen3-8-max"
     },
@@ -643,10 +643,10 @@
       "provider": "Alibaba",
       "name": "Qwen3.8 Flash",
       "pricing": {
-        "input": 0.120144,
-        "output": 0.405486,
-        "cacheWrite": 0.187725,
-        "cacheRead": 0.015018
+        "input": 0.119928,
+        "output": 0.404757,
+        "cacheWrite": 0.187387,
+        "cacheRead": 0.014991
       },
       "source": "https://help.aliyun.com/en/model-studio/qwen3-8-flash"
     },
@@ -655,10 +655,10 @@
       "provider": "Alibaba",
       "name": "Qwen3.7 Max",
       "pricing": {
-        "input": 1.80216,
-        "output": 5.40648,
-        "cacheWrite": 2.2527,
-        "cacheRead": 0.180216
+        "input": 1.79892,
+        "output": 5.39676,
+        "cacheWrite": 2.24865,
+        "cacheRead": 0.179892
       },
       "source": "https://help.aliyun.com/en/model-studio/model-pricing"
     },

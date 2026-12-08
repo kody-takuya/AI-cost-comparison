@@ -2,6 +2,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { parseOpenAIStandardRates } from "./openai-pricing.mjs";
 import { parseMuseWonderRates } from "./meta-pricing.mjs";
 import { parseAmazonErgoRates } from "./amazon-pricing.mjs";
+import { parseMiniMaxM4Rates } from "./minimax-pricing.mjs";
 import { parseGeminiCarbonRates, parseGeminiHydrogenRates, parseGeminiNeonRates } from "./gemini-pricing.mjs";
 
 const dataPath = new URL("../data/pricing.json", import.meta.url);
@@ -410,33 +411,14 @@ const checks = [
     },
   },
   {
-    id: "gemini-3-flash",
-    url: "https://ai.google.dev/gemini-api/docs/pricing",
-    parse: (text) => {
-      const segment = text.slice(text.indexOf("Gemini 3 Flash"), text.indexOf("Gemini 3.1 Flash-Lite"));
-      const input = Number(segment.match(/Input price[^$]*\$([\d.]+)/i)?.[1]);
-      const output = Number(segment.match(/Output price[^$]*\$([\d.]+)/i)?.[1]);
-      const cacheRead = Number(segment.match(/Context caching price[^$]*\$([\d.]+)/i)?.[1]);
-      if (!input || !output || !cacheRead) throw new Error("Gemini 3 Flash prices not found");
-      return { input, output, cacheWrite: input, cacheRead };
-    },
-  },
-  {
-    id: "gemini-3.1-flash-lite",
-    url: "https://ai.google.dev/gemini-api/docs/pricing",
-    parse: (text) => {
-      const segment = text.slice(text.indexOf("Gemini 3.1 Flash-Lite"), text.indexOf("Gemini 2.5 Flash"));
-      const input = Number(segment.match(/Input price[^$]*\$([\d.]+)/i)?.[1]);
-      const output = Number(segment.match(/Output price[^$]*\$([\d.]+)/i)?.[1]);
-      const cacheRead = Number(segment.match(/Context caching price[^$]*\$([\d.]+)/i)?.[1]);
-      if (!input || !output || !cacheRead) throw new Error("Gemini 3.1 Flash-Lite prices not found");
-      return { input, output, cacheWrite: input, cacheRead };
-    },
-  },
-  {
     id: "amazon-ergo-1.0",
     url: "https://aws.amazon.com/products/ergo/pricing/",
     parse: parseAmazonErgoRates,
+  },
+  {
+    id: "minimax-m4",
+    url: "https://platform.minimax.io/subscribe/token-plan?tab=api-enterprise",
+    parse: parseMiniMaxM4Rates,
   },
   {
     id: "minimax-m3",

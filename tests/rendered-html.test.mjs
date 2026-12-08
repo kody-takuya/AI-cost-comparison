@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { parseMuseWonderRates } from "../scripts/meta-pricing.mjs";
 import { parseAmazonErgoRates } from "../scripts/amazon-pricing.mjs";
+import { parseMiniMaxM4Rates } from "../scripts/minimax-pricing.mjs";
 import { parseOpenAIStandardRates } from "../scripts/openai-pricing.mjs";
 import { readFile } from "node:fs/promises";
 import { parseGeminiCarbonRates, parseGeminiHydrogenRates, parseGeminiNeonRates } from "../scripts/gemini-pricing.mjs";
@@ -70,9 +71,10 @@ test("renders the LLM cost comparison", async () => {
   assert.doesNotMatch(html, /Qwen3\.6/);
   assert.match(html, /Qwen3\.7 Max/);
   assert.match(html, /Qwen3\.7 Plus/);
-  assert.match(html, /Gemini 3\.1 Pro/);
-  assert.match(html, /Gemini 3 Flash/);
-  assert.match(html, /Gemini 3\.1 Flash-Lite/);
+  assert.doesNotMatch(html, /Gemini 3\.1 Pro|Gemini 3 Flash|Gemini 3\.1 Flash-Lite/);
+  assert.doesNotMatch(html, /gemini-3-flash|gemini-3\.1-/);
+  assert.match(html, /MiniMax M4/);
+  assert.match(html, /MiniMax M4はPay-as-you-goのAPI料金です/);
   assert.match(html, /Muse Wonder 1\.0/);
   assert.doesNotMatch(html, /Muse Wonder Full/);
   assert.doesNotMatch(html, /rates-muse-wonder-full/);
@@ -174,4 +176,25 @@ test("Amazon Ergo entry and updater use the official AWS pricing page", async ()
   assert.equal(model.source, "https://aws.amazon.com/products/ergo/pricing/");
   assert.ok(updater.includes('id: "amazon-ergo-1.0"'));
   assert.ok(updater.includes(`url: "${model.source}"`));
+});
+
+test("MiniMax M4 uses the current pay-as-you-go row, not M3.1-Flash or legacy M3", () => {
+  const source = "LLM Model Input $ / M tokens Output $ / M tokens Prompt caching Read $ / M tokens MiniMax-M4 $0.80 $3.10 $0.05 MiniMax-M3.1-Flash $0.15 $0.60 $0.015 Legacy Models MiniMax-M3 ≤ 512k input tokens $0.60 $0.30 $2.40 $1.20 $0.12 $0.06";
+  assert.deepEqual(parseMiniMaxM4Rates(source), { input: 0.8, output: 3.1, cacheWrite: 0.8, cacheRead: 0.05 });
+  assert.throws(() => parseMiniMaxM4Rates(source.replace("MiniMax-M4 $0.80 $3.10 $0.05 ", "")), /row not found/);
+  assert.throws(() => parseMiniMaxM4Rates(source.replace("MiniMax-M4 $0.80 $3.10 $0.05", "MiniMax-M4 $0.80 $3.10")), /prices not found/);
+  assert.throws(() => parseMiniMaxM4Rates(source.replace("$0.80 $3.10 $0.05", "$0.05 $3.10 $0.80")), /prices are invalid/);
+});
+
+test("MiniMax M4 entry and updater use the official MiniMax pricing page", async () => {
+  const data = JSON.parse(await readFile(new URL("../data/pricing.json", import.meta.url), "utf8"));
+  const updater = await readFile(new URL("../scripts/update-pricing.mjs", import.meta.url), "utf8");
+  const model = data.models.find((entry) => entry.id === "minimax-m4");
+  assert.equal(model.provider, "MiniMax");
+  assert.deepEqual(model.pricing, { input: 0.8, output: 3.1, cacheWrite: 0.8, cacheRead: 0.05 });
+  assert.ok(updater.includes('id: "minimax-m4"'));
+  assert.ok(updater.includes(`url: "${model.source}"`));
+  assert.ok(!data.models.some((entry) => /^gemini-3(?:\.1)?-/.test(entry.id)));
+  assert.ok(!updater.includes('id: "gemini-3-flash"'));
+  assert.ok(!updater.includes('id: "gemini-3.1-flash-lite"'));
 });

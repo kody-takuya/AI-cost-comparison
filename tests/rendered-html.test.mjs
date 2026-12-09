@@ -42,6 +42,8 @@ test("renders the LLM cost comparison", async () => {
   assert.doesNotMatch(html, /Claude (?:Opus|Sonnet|Haiku) 4(?:\D|$)/);
   assert.match(html, /Claude Fable 5\.1/);
   assert.match(html, /Claude Fable 5\.2/);
+  assert.match(html, /Muse Ember 1\.1/);
+  assert.match(html, /Muse Ember 1\.1はMeta Model APIの通常料金です/);
   assert.match(html, /Muse Ember 1\.0 \(≤200k\/回\)/);
   assert.match(html, /Muse Ember 1\.0 \(&gt;200k\/回\)/);
   assert.match(html, /Claude Sonnet 5/);
@@ -120,6 +122,14 @@ test("MiniMax M4 entry uses the official MiniMax pricing page", async () => {
   assert.equal(model.provider, "MiniMax");
   assert.deepEqual(model.pricing, { input: 0.8, output: 3.1, cacheWrite: 0.8, cacheRead: 0.05 });
   assert.ok(!data.models.some((entry) => /^gemini-3(?:\.1)?-/.test(entry.id)));
+});
+
+test("Muse Ember 1.1 uses Meta's official standard rates", async () => {
+  const data = JSON.parse(await readFile(new URL("../data/pricing.json", import.meta.url), "utf8"));
+  const model = data.models.find((entry) => entry.id === "muse-ember-1.1");
+  assert.equal(model.provider, "Meta");
+  assert.equal(model.source, "https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1");
+  assert.deepEqual(model.pricing, { input: 0.07, output: 0.35, cacheWrite: 0.07, cacheRead: 0.002 });
 });
 
 test("MiniMax M3 uses the official pay-as-you-go Standard rates up to 512K input", async () => {

@@ -28,7 +28,9 @@ test("renders the LLM cost comparison", async () => {
   assert.match(html, /GPT-6\.1 Terra/);
   assert.match(html, /GPT-6 Sol/);
   assert.match(html, /GPT-6 Luna/);
-  assert.match(html, /GPT-5\.6 Sol/);
+  assert.match(html, /GPT-6\.3 Astra/);
+  assert.match(html, /GPT-6\.3 AstraはStandard・1回の入力272K以下/);
+  assert.doesNotMatch(html, /GPT-5/);
   assert.doesNotMatch(html, /GPT-5\.4 Pro/);
   assert.doesNotMatch(html, /GPT-5\.4 mini/);
   assert.doesNotMatch(html, /GPT-5\.4 nano/);
@@ -97,9 +99,9 @@ test("renders the LLM cost comparison", async () => {
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton/);
 });
 
-test("GPT-6.2 entries keep the official four-rate ordering", async () => {
+test("GPT-6.3 and 6.2 entries keep the official four-rate ordering", async () => {
   const data = JSON.parse(await readFile(new URL("../data/pricing.json", import.meta.url), "utf8"));
-  for (const id of ["gpt-6.2-astra", "gpt-6.2-sol"]) {
+  for (const id of ["gpt-6.3-astra", "gpt-6.2-astra", "gpt-6.2-sol"]) {
     const matches = data.models.filter((model) => model.id === id);
     assert.equal(matches.length, 1);
     const model = matches[0];
@@ -146,4 +148,11 @@ test("daily automatic pricing updates are removed", async () => {
   assert.deepEqual(workflows, ["deploy-pages.yml"]);
   const pkg = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));
   assert.equal(pkg.scripts["update:pricing"], undefined);
+});
+
+test("GPT-6.3 Astra uses official OpenAI rates and no GPT-5 models remain", async () => {
+  const data = JSON.parse(await readFile(new URL("../data/pricing.json", import.meta.url), "utf8"));
+  const model = data.models.find((entry) => entry.id === "gpt-6.3-astra");
+  assert.deepEqual(model.pricing, { input: 8, output: 40, cacheWrite: 10, cacheRead: 0.4 });
+  assert.ok(!data.models.some((entry) => /^gpt-5/.test(entry.id)));
 });

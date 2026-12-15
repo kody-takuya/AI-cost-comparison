@@ -6,7 +6,7 @@ const projectRoot = fileURLToPath(new URL(".", import.meta.url));
 
 export default defineConfig({
   root: "static-site",
-  base: "/AI-cost-comparison/",
+  base: process.env.BASE_PATH ?? "/AI-cost-comparison/",
   publicDir: fileURLToPath(new URL("public", import.meta.url)),
   plugins: [react()],
   resolve: {

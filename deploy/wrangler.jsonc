@@ -1,0 +1,11 @@
+{
+  "name": "ai-cost-comparison",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "../cf-dist"
+  },
+  "routes": [
+    { "pattern": "4stories.me/llm-cost*", "zone_name": "4stories.me" }
+  ],
+  "workers_dev": false
+}

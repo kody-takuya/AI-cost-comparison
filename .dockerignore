@@ -1,9 +1,0 @@
-node_modules
-.git
-.next
-.vinext
-dist
-pages-dist
-.wrangler
-work
-outputs

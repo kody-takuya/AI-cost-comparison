@@ -18,7 +18,7 @@ export default defineConfig({
     postcss: projectRoot,
   },
   build: {
-    outDir: "../pages-dist",
+    outDir: process.env.OUT_DIR ?? "../pages-dist",
     emptyOutDir: true,
   },
 });

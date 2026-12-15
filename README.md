@@ -42,6 +42,15 @@ npm run build:pages
 `GitHub Actions` を選ぶと、`main` 更新時に `.github/workflows/deploy-pages.yml`
 が `pages-dist` を公開します。
 
+Cloudflare Workers（https://4stories.me/llm-cost/）:
+
+Cloudflare の Workers Builds が `main` 更新時に次のコマンドで公開します。
+
+```bash
+npm run build:cf
+npx wrangler deploy --config deploy/wrangler.jsonc
+```
+
 検証:
 
 ```bash

@@ -145,7 +145,7 @@ test("MiniMax M3 uses the official pay-as-you-go Standard rates up to 512K input
 test("daily automatic pricing updates are removed", async () => {
   const { readdir } = await import("node:fs/promises");
   const workflows = await readdir(new URL("../.github/workflows/", import.meta.url));
-  assert.deepEqual(workflows.sort(), ["deploy-cloudflare.yml", "deploy-pages.yml"]);
+  assert.deepEqual(workflows, ["deploy-pages.yml"]);
   const pkg = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));
   assert.equal(pkg.scripts["update:pricing"], undefined);
 });

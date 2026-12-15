@@ -219,34 +219,37 @@ export function CostComparison() {
   }
 
   return (
-    <main className="site-shell">
-      <header className="site-header">
-        <h1>LLM Cost Comparison</h1>
-        <div className="mode-switch" aria-label="計算モード">
+    <>
+    <header className="site-header">
+      <div className="wrap">
+        <h1 className="brand">LLM Cost Comparison</h1>
+        <div className="tabs" role="group" aria-label="計算モード">
           <button
             type="button"
-            className={mode === "task" ? "active" : ""}
+            aria-pressed={mode === "task"}
             onClick={() => setMode("task")}
           >
             タスク単価
           </button>
           <button
             type="button"
-            className={mode === "monthly" ? "active" : ""}
+            aria-pressed={mode === "monthly"}
             onClick={() => setMode("monthly")}
           >
             月額
           </button>
           <button
             type="button"
-            className={mode === "tokens" ? "active" : ""}
+            aria-pressed={mode === "tokens"}
             onClick={() => setMode("tokens")}
           >
             トークン単価
           </button>
         </div>
-      </header>
+      </div>
+    </header>
 
+    <main className="wrap main">
       {mode !== "tokens" && (
         <section className="controls" aria-label="比較条件">
           <div className="use-case-tabs" role="tablist" aria-label="ユースケース">
@@ -573,7 +576,7 @@ export function CostComparison() {
         </section>
       )}
 
-      <footer>
+      <section className="notes">
         <p>
           Last updated: {pricingData.updatedAt} · 単価は100万トークンあたり。料金は税・ツール利用料を含みません。{mode === "tokens" ? "トークン単価表は長文割増を含みません。" : "Haiku 5.5以外の長文割増は含みません。"}
         </p>
@@ -615,7 +618,14 @@ export function CostComparison() {
             </div>
           </details>
         )}
-      </footer>
+      </section>
     </main>
+
+    <footer className="site-footer">
+      <div className="wrap">
+        <span>© 4stories.me</span>
+      </div>
+    </footer>
+    </>
   );
 }

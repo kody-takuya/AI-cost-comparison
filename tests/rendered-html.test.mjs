@@ -62,6 +62,8 @@ test("renders the LLM cost comparison", async () => {
   assert.match(html, /Amazon Ergo 1\.0/);
   assert.match(html, /Amazon Ergo 1\.0はAmazon BedrockのStandard・Global cross-Region inferenceの単価です/);
   assert.match(html, /gemini-4-hydrogen/);
+  assert.match(html, /Gemini Helium/);
+  assert.match(html, /gemini-helium/);
   assert.doesNotMatch(html, /限定提供・導入予定料金/);
   assert.doesNotMatch(html, /Gemini 4 Carbonは有料APIで提供中|Gemini 4 Carbon[^<]*導入料金/);
   assert.doesNotMatch(html, /Carbonの単価は自動更新対象外|一般提供は未確認|終了日は未公表/);

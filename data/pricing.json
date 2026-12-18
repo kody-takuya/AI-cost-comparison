@@ -483,6 +483,18 @@
       "source": "https://platform.kimi.ai/docs/pricing/chat-k26"
     },
     {
+      "id": "glm-5.4",
+      "provider": "Z.AI",
+      "name": "GLM-5.4",
+      "pricing": {
+        "input": 1.4,
+        "output": 4.4,
+        "cacheWrite": 1.4,
+        "cacheRead": 0.26
+      },
+      "source": "https://docs.z.ai/guides/overview/pricing"
+    },
+    {
       "id": "glm-5.3",
       "provider": "Z.AI",
       "name": "GLM-5.3",

@@ -87,6 +87,7 @@ test("renders the LLM cost comparison", async () => {
   assert.doesNotMatch(html, /Grok 4\.3/);
   assert.match(html, /Qwen3\.8 Max/);
   assert.match(html, /Qwen3\.8 Flash/);
+  assert.match(html, /GLM-5\.4/);
   assert.match(html, /GLM-5\.3/);
   assert.match(html, /GLM-5\.3 Flash/);
   assert.match(html, /Last updated:/);

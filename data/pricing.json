@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-19",
-  "notice": "Muse Ember 1.0は1回の入力（キャッシュを含む）が20万トークン以下と超過の場合を別行で表示しています。超過時はリクエスト全体に長文単価が適用されます。キャッシュ書込欄は通常入力単価です。Fable 5.2のキャッシュ書込は5分保持の単価です。Gemini 4 Argonは2026-11-30まで導入料金（100万トークンあたり入力$2・出力$10・キャッシュ読込$0.10）、12月1日以降は各単価が2倍です。明示的キャッシュは非対応のため、キャッシュ書込欄は通常入力単価で計算します。GPT-6.1 TerraはStandard・入力272K以下・キャッシュ30分保持の単価です。1回の入力が272Kを超えると、そのリクエスト全体の入力・キャッシュ単価は2倍、出力単価は1.5倍です。DeepSeekは平日10:00–13:00、15:00–19:00 JSTがピーク、それ以外はオフピークです。V4 Proは2026-09-14 13:00 JST以降、V4.1 Pro登場までV4.1 Flashへルーティングされ同単価になります。Claude Haiku 5.5の表示単価は1回のプロンプトが10万トークン以下の場合です。10万超では各単価が5倍になります。Muse Wonder 1.0はStandard modeのAPI料金です。長文割増はなく、キャッシュ書込欄は通常入力単価を使用します。Gemini HeliumとGemini 4 HydrogenはStandardの有料API料金です。出力単価には思考トークンを含みます。暗黙的キャッシュのみ対応し、キャッシュ書込欄は通常入力単価を使用します。GPT-6.2 AstraとGPT-6.2 SolはStandard・1回の入力272K以下の単価です。キャッシュ書込は30分保持（Astra $10・Sol $2.50/100万トークン）を使用し、12時間保持はAstra $20・Sol $5です。1回の入力が272Kを超えると、そのリクエスト全体の入力・キャッシュ単価は2倍、出力単価は1.5倍ですが、この比較の計算には含めません。 Gemini 4 Neonは高速な推論モデルです。Standard有料APIの出力料金には思考トークンを含みます。暗黙的キャッシュのみ対応し、キャッシュ書込欄は通常入力単価を使用します。 Amazon Ergo 1.0はAmazon BedrockのStandard・Global cross-Region inferenceの単価です。キャッシュ書込は30分保持の単価です。US cross-Region inferenceは各単価が1.1倍（入力$1.10・出力$3.30/100万トークン）で、In-Region inferenceには対応していません。 MiniMax M4はPay-as-you-goのAPI料金です。キャッシュ書込単価は公表されていないため、キャッシュ書込欄は通常入力単価を使用します。 MiniMax M3はPay-as-you-goのStandard・1回の入力512K以下の単価です（公式の恒久50%割引後）。512K超では入力$0.60・出力$2.40・キャッシュ読込$0.12/100万トークンですが、この比較の計算には含めません。キャッシュ書込単価は公表されていないため、キャッシュ書込欄は通常入力単価を使用します。 Muse Ember 1.1はMeta Model APIの通常料金です。長文割増はなく、キャッシュ書込単価は公表されていないため、キャッシュ書込欄は通常入力単価を使用します。2026-12-15 23:59（PST）までは無料提供中です。 GPT-6.3 AstraはStandard・1回の入力272K以下の単価です。キャッシュ書込は30分保持（$10/100万トークン）を使用し、12時間保持は$20です。1回の入力が272Kを超えると、そのリクエスト全体が長文単価（入力$16・出力$60・キャッシュ読込$0.80）になりますが、この比較の計算には含めません。",
+  "updatedAt": "2026-12-23",
+  "notice": "Muse Ember 1.0は1回の入力（キャッシュを含む）が20万トークン以下と超過の場合を別行で表示しています。超過時はリクエスト全体に長文単価が適用されます。キャッシュ書込欄は通常入力単価です。Fable 5.2のキャッシュ書込は5分保持の単価です。Gemini 4 Argonは2026-11-30まで導入料金（100万トークンあたり入力$2・出力$10・キャッシュ読込$0.10）、12月1日以降は各単価が2倍です。明示的キャッシュは非対応のため、キャッシュ書込欄は通常入力単価で計算します。GPT-6.1 TerraはStandard・入力272K以下・キャッシュ30分保持の単価です。1回の入力が272Kを超えると、そのリクエスト全体の入力・キャッシュ単価は2倍、出力単価は1.5倍です。DeepSeekは平日10:00–13:00、15:00–19:00 JSTがピーク、それ以外はオフピークです。V4 Proは2026-09-14 13:00 JST以降、V4.1 Pro登場までV4.1 Flashへルーティングされ同単価になります。Claude Haiku 5.5の表示単価は1回のプロンプトが10万トークン以下の場合です。10万超では各単価が5倍になります。Muse Wonder 1.0はStandard modeのAPI料金です。長文割増はなく、キャッシュ書込欄は通常入力単価を使用します。Gemini HeliumとGemini 4 HydrogenはStandardの有料API料金です。出力単価には思考トークンを含みます。暗黙的キャッシュのみ対応し、キャッシュ書込欄は通常入力単価を使用します。GPT-6.2 AstraとGPT-6.2 SolはStandard・1回の入力272K以下の単価です。キャッシュ書込は30分保持（Astra $10・Sol $2.50/100万トークン）を使用し、12時間保持はAstra $20・Sol $5です。1回の入力が272Kを超えると、そのリクエスト全体の入力・キャッシュ単価は2倍、出力単価は1.5倍ですが、この比較の計算には含めません。 Gemini 4 Neonは高速な推論モデルです。Standard有料APIの出力料金には思考トークンを含みます。暗黙的キャッシュのみ対応し、キャッシュ書込欄は通常入力単価を使用します。 Amazon Ergo 1.0はAmazon BedrockのStandard・Global cross-Region inferenceの単価です。キャッシュ書込は30分保持の単価です。US cross-Region inferenceは各単価が1.1倍（入力$1.10・出力$3.30/100万トークン）で、In-Region inferenceには対応していません。 MiniMax M4はPay-as-you-goのAPI料金です。キャッシュ書込単価は公表されていないため、キャッシュ書込欄は通常入力単価を使用します。 MiniMax M3はPay-as-you-goのStandard・1回の入力512K以下の単価です（公式の恒久50%割引後）。512K超では入力$0.60・出力$2.40・キャッシュ読込$0.12/100万トークンですが、この比較の計算には含めません。キャッシュ書込単価は公表されていないため、キャッシュ書込欄は通常入力単価を使用します。 Muse Ember 1.1はMeta Model APIの通常料金です。長文割増はなく、キャッシュ書込単価は公表されていないため、キャッシュ書込欄は通常入力単価を使用します。2026-12-15 23:59（PST）までは無料提供中です。 GPT-6.3 AstraはStandard・1回の入力272K以下の単価です。キャッシュ書込は30分保持（$10/100万トークン）を使用し、12時間保持は$20です。1回の入力が272Kを超えると、そのリクエスト全体が長文単価（入力$16・出力$60・キャッシュ読込$0.80）になりますが、この比較の計算には含めません。 Kimi K3.2 FlashはAPI提供開始前の予定料金です。キャッシュ書込は5分保持の単価です。",
   "models": [
     {
       "id": "gpt-6.3-astra",
@@ -135,6 +135,18 @@
       "source": "https://claude.com/pricing#api"
     },
     {
+      "id": "claude-opus-5.6",
+      "provider": "Anthropic",
+      "name": "Claude Opus 5.6",
+      "pricing": {
+        "input": 4,
+        "output": 20,
+        "cacheWrite": 5,
+        "cacheRead": 0.2
+      },
+      "source": "https://platform.claude.com/docs/en/models/opus-5-6/overview"
+    },
+    {
       "id": "claude-opus-5",
       "provider": "Anthropic",
       "name": "Claude Opus 5",
@@ -157,6 +169,18 @@
         "cacheRead": 0.2
       },
       "source": "https://platform.claude.com/docs/en/about-claude/pricing"
+    },
+    {
+      "id": "claude-sonnet-5.6",
+      "provider": "Anthropic",
+      "name": "Claude Sonnet 5.6",
+      "pricing": {
+        "input": 2,
+        "output": 10,
+        "cacheWrite": 2.5,
+        "cacheRead": 0.1
+      },
+      "source": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview"
     },
     {
       "id": "claude-sonnet-5.5",
@@ -433,6 +457,18 @@
         "cacheRead": 0.06
       },
       "source": "https://platform.minimax.io/subscribe/token-plan?tab=api-enterprise"
+    },
+    {
+      "id": "kimi-k3.2-flash",
+      "provider": "Moonshot AI",
+      "name": "Kimi K3.2 Flash",
+      "pricing": {
+        "input": 0.3,
+        "output": 1.2,
+        "cacheWrite": 0.3,
+        "cacheRead": 0.006
+      },
+      "source": "https://www.kimi.ai/resources/kimi-k3-2-flash-pricing"
     },
     {
       "id": "kimi-k3.1-pro",

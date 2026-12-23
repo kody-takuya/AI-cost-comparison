@@ -54,6 +54,9 @@ test("renders the LLM cost comparison", async () => {
   assert.doesNotMatch(html, /Gemini 3\.5 Flash-Lite/);
   assert.match(html, /Kimi K3/);
   assert.match(html, /Kimi K3\.1 Pro/);
+  assert.match(html, /Kimi K3\.2 Flash/);
+  assert.match(html, /Claude Opus 5\.6/);
+  assert.match(html, /Claude Sonnet 5\.6/);
   assert.match(html, /Gemini 4 Argon/);
   assert.match(html, /Gemini 4 Carbon/);
   assert.match(html, /Gemini 4 Neon/);

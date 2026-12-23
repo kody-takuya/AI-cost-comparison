@@ -49,7 +49,7 @@ test("renders the LLM cost comparison", async () => {
   assert.match(html, /Muse Ember 1\.0 \(≤200k\/回\)/);
   assert.match(html, /Muse Ember 1\.0 \(&gt;200k\/回\)/);
   assert.match(html, /Claude Sonnet 5/);
-  assert.match(html, /Gemini 3\.7 Flash/);
+  assert.doesNotMatch(html, /Gemini 3\.7 Flash/);
   assert.doesNotMatch(html, /Gemini 3\.6 Flash/);
   assert.doesNotMatch(html, /Gemini 3\.5 Flash-Lite/);
   assert.match(html, /Kimi K3/);
@@ -58,7 +58,7 @@ test("renders the LLM cost comparison", async () => {
   assert.doesNotMatch(html, /Kimi K2/);
   assert.match(html, /Claude Opus 5\.6/);
   assert.match(html, /Claude Sonnet 5\.6/);
-  assert.match(html, /Gemini 4 Argon/);
+  assert.doesNotMatch(html, /Gemini 4 Argon|MiniMax M2\.7/);
   assert.match(html, /Gemini 4 Carbon/);
   assert.match(html, /Gemini 4 Neon/);
   assert.match(html, /gemini-4-neon/);

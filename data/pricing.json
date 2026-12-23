@@ -495,30 +495,6 @@
       "source": "https://platform.kimi.ai/"
     },
     {
-      "id": "kimi-k2.7-code",
-      "provider": "Moonshot AI",
-      "name": "Kimi K2.7 Code",
-      "pricing": {
-        "input": 0.95,
-        "output": 4,
-        "cacheWrite": 0.95,
-        "cacheRead": 0.19
-      },
-      "source": "https://platform.kimi.ai/docs/pricing/chat-k27-code"
-    },
-    {
-      "id": "kimi-k2.6",
-      "provider": "Moonshot AI",
-      "name": "Kimi K2.6",
-      "pricing": {
-        "input": 0.95,
-        "output": 4,
-        "cacheWrite": 0.95,
-        "cacheRead": 0.16
-      },
-      "source": "https://platform.kimi.ai/docs/pricing/chat-k26"
-    },
-    {
       "id": "glm-5.4",
       "provider": "Z.AI",
       "name": "GLM-5.4",
